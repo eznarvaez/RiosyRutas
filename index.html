@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ríos & Rutas — Turismo y Tienda del Sur, Valdivia</title>
+<meta name="description" content="Conectamos viajeros con operadores locales y emprendedores del sur de Chile. Reserva experiencias únicas y compra productos artesanales auténticos de la Región de Los Ríos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g900:#04342C;--g800:#085041;--g700:#0F6E56;--g500:#1D9E75;
+  --g300:#5DCAA5;--g100:#9FE1CB;--g50:#E1F5EE;
+  --t900:#4A1B0C;--t700:#712B13;--t500:#D85A30;--t300:#F0997B;--t50:#FAECE7;
+  --sand:#F5F0E8;--sand2:#EDE8DF;--sand3:#E0D9CE;
+  --ink:#1A1A18;--inkm:#3D3D3A;--inkl:#6E6E6A;
+  --white:#FFFFFF;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --r:12px;--rs:6px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--sand);color:var(--ink);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--sans);cursor:pointer;border:none}
+img{display:block;max-width:100%}
+
+/* ── TOP BAR ──────────────────────────────────────────────── */
+#topbar{
+  background:var(--g900);
+  display:flex;justify-content:space-between;align-items:center;
+  padding:7px 32px;font-size:12px;
+}
+.topbar-left{color:rgba(255,255,255,0.5);letter-spacing:0.3px}
+.topbar-right{display:flex;gap:6px}
+.lang-btn{
+  background:transparent;border:1px solid rgba(255,255,255,0.2);
+  color:rgba(255,255,255,0.55);border-radius:20px;
+  padding:3px 12px;font-size:11px;font-family:var(--sans);
+  transition:all .2s;cursor:pointer;letter-spacing:0.5px;
+}
+.lang-btn.active{background:var(--g300);border-color:var(--g300);color:var(--g900);font-weight:500}
+
+/* ── NAV ──────────────────────────────────────────────────── */
+nav{
+  background:var(--white);
+  border-bottom:1px solid rgba(0,0,0,0.07);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;height:64px;
+  position:sticky;top:0;z-index:200;
+  box-shadow:0 2px 16px rgba(0,0,0,0.05);
+}
+.logo{font-family:var(--serif);font-size:22px;color:var(--g900);letter-spacing:-0.5px;white-space:nowrap}
+.logo span{color:var(--g500);font-style:italic}
+/* MODE SWITCHER — the main toggle */
+.mode-switcher{
+  display:flex;align-items:center;
+  background:var(--sand);border-radius:30px;padding:4px;
+  border:1px solid rgba(0,0,0,0.1);
+}
+.mode-btn{
+  display:flex;align-items:center;gap:7px;
+  padding:8px 18px;border-radius:26px;
+  font-size:13px;font-weight:400;
+  background:transparent;color:var(--inkl);
+  transition:all .25s;white-space:nowrap;
+}
+.mode-btn.active{
+  background:var(--white);color:var(--ink);font-weight:500;
+  box-shadow:0 1px 6px rgba(0,0,0,0.1);
+}
+.mode-btn.active.tour{color:var(--g700)}
+.mode-btn.active.shop{color:var(--t700)}
+.mode-dot{width:8px;height:8px;border-radius:50%}
+.mode-btn.tour .mode-dot{background:var(--g500)}
+.mode-btn.shop .mode-dot{background:var(--t500)}
+.nav-right{display:flex;align-items:center;gap:14px}
+.cart-btn{
+  position:relative;background:var(--sand);border:1px solid rgba(0,0,0,0.1);
+  border-radius:var(--rs);padding:8px 14px;font-size:13px;color:var(--inkm);
+  display:flex;align-items:center;gap:6px;transition:all .2s;
+}
+.cart-btn:hover{border-color:var(--t500);color:var(--t700)}
+.cart-count{
+  position:absolute;top:-6px;right:-6px;
+  background:var(--t500);color:white;font-size:10px;font-weight:500;
+  border-radius:50%;width:18px;height:18px;
+  display:none;align-items:center;justify-content:center;
+}
+.cart-count.show{display:flex}
+.nav-cta{
+  border-radius:var(--rs);padding:9px 20px;font-size:13px;font-weight:500;
+  transition:all .2s;white-space:nowrap;
+}
+.nav-cta.tour{background:var(--g500);color:white}
+.nav-cta.tour:hover{background:var(--g700)}
+.nav-cta.shop{background:var(--t500);color:white}
+.nav-cta.shop:hover{background:var(--t700)}
+
+/* ── HERO TOUR ────────────────────────────────────────────── */
+#hero-tour{
+  background:var(--g900);min-height:90vh;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:80px 24px 60px;position:relative;overflow:hidden;
+}
+#hero-tour::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 15% 80%,rgba(29,158,117,.2) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 50% at 85% 15%,rgba(93,202,165,.12) 0%,transparent 55%);
+  pointer-events:none;
+}
+/* ── HERO SHOP ────────────────────────────────────────────── */
+#hero-shop{
+  background:var(--t900);min-height:70vh;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:80px 24px 60px;position:relative;overflow:hidden;
+}
+#hero-shop::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 60% at 20% 80%,rgba(216,90,48,.2) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 50% at 80% 20%,rgba(240,153,123,.12) 0%,transparent 55%);
+  pointer-events:none;
+}
+/* shared hero styles */
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  border-radius:20px;padding:6px 16px;
+  font-size:11px;letter-spacing:1px;text-transform:uppercase;
+  margin-bottom:24px;
+}
+.hero-badge.tour{background:rgba(93,202,165,.15);border:1px solid rgba(93,202,165,.3);color:var(--g100)}
+.hero-badge.shop{background:rgba(240,153,123,.15);border:1px solid rgba(240,153,123,.3);color:var(--t300)}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%}
+.hero-badge.tour::before{background:var(--g300)}
+.hero-badge.shop::before{background:var(--t300)}
+.hero-h1{
+  font-family:var(--serif);font-size:clamp(34px,5.5vw,64px);
+  color:white;line-height:1.1;max-width:680px;margin-bottom:18px;
+}
+.hero-h1 em{font-style:italic}
+.hero-h1.tour em{color:var(--g300)}
+.hero-h1.shop em{color:var(--t300)}
+.hero-sub{
+  font-size:clamp(14px,2vw,17px);max-width:500px;
+  margin-bottom:36px;font-weight:300;line-height:1.7;
+}
+.hero-sub.tour{color:var(--g100)}
+.hero-sub.shop{color:rgba(240,153,123,.9)}
+.hero-search{
+  display:flex;max-width:500px;width:100%;
+  background:white;border-radius:var(--r);overflow:hidden;
+  box-shadow:0 8px 32px rgba(0,0,0,.25);margin-bottom:44px;
+}
+.hero-search select,.hero-search input{
+  flex:1;padding:15px 18px;border:none;outline:none;
+  font-family:var(--sans);font-size:14px;color:var(--ink);background:transparent;
+}
+.hero-search-btn{
+  padding:15px 26px;font-size:14px;font-weight:500;white-space:nowrap;color:white;
+  transition:background .2s;
+}
+.hero-search-btn.tour{background:var(--g500)}
+.hero-search-btn.tour:hover{background:var(--g700)}
+.hero-search-btn.shop{background:var(--t500)}
+.hero-search-btn.shop:hover{background:var(--t700)}
+.hero-stats{display:flex;gap:44px}
+.hero-stat .num{font-family:var(--serif);font-size:30px;color:white;line-height:1}
+.hero-stat .label{font-size:11px;letter-spacing:.5px;margin-top:4px}
+.hero-stat .label.tour{color:var(--g100)}
+.hero-stat .label.shop{color:rgba(240,153,123,.8)}
+
+/* ── SECTION ──────────────────────────────────────────────── */
+section{padding:72px 32px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px}
+.sl{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:500;margin-bottom:8px}
+.sl.tour{color:var(--g500)}
+.sl.shop{color:var(--t500)}
+.st{font-family:var(--serif);font-size:clamp(24px,3.5vw,36px);color:var(--ink);line-height:1.15}
+.ss{font-size:14px;color:var(--inkl);margin-top:6px;max-width:420px}
+.see-all{font-size:13px;font-weight:500;border-bottom:1px solid transparent;transition:all .2s;white-space:nowrap}
+.see-all.tour{color:var(--g500)}.see-all.tour:hover{border-color:var(--g500)}
+.see-all.shop{color:var(--t500)}.see-all.shop:hover{border-color:var(--t500)}
+
+/* ── FILTERS ──────────────────────────────────────────────── */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.fb{
+  border:1px solid rgba(0,0,0,.11);border-radius:20px;
+  padding:6px 16px;font-size:13px;font-family:var(--sans);
+  background:white;color:var(--inkl);transition:all .2s;cursor:pointer;
+}
+.fb:hover.tour{border-color:var(--g500);color:var(--g700)}
+.fb:hover.shop{border-color:var(--t500);color:var(--t700)}
+.fb.active.tour{background:var(--g900);border-color:var(--g900);color:white}
+.fb.active.shop{background:var(--t900);border-color:var(--t900);color:white}
+
+/* ── TOUR CARDS ───────────────────────────────────────────── */
+#sec-tour{background:var(--sand)}
+.exp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:18px}
+.exp-card{
+  background:white;border-radius:var(--r);overflow:hidden;
+  border:1px solid rgba(0,0,0,.06);
+  transition:transform .25s,box-shadow .25s;cursor:pointer;
+}
+.exp-card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(0,0,0,.11)}
+.exp-img{
+  height:155px;display:flex;align-items:center;
+  justify-content:center;font-size:50px;position:relative;
+}
+.ei-nature {background:linear-gradient(135deg,#C0DD97,#5DCAA5)}
+.ei-cultura{background:linear-gradient(135deg,#F5C4B3,#D85A30)}
+.ei-gastro {background:linear-gradient(135deg,#FAC775,#BA7517)}
+.ei-aventura{background:linear-gradient(135deg,#B5D4F4,#185FA5)}
+.exp-dur{
+  position:absolute;bottom:9px;right:9px;
+  background:rgba(0,0,0,.45);color:white;
+  font-size:11px;border-radius:20px;padding:3px 9px;
+}
+.exp-body{padding:14px}
+.exp-tag{font-size:11px;font-weight:500;color:var(--g700);background:var(--g50);border-radius:20px;padding:3px 9px;display:inline-block;margin-bottom:7px}
+.exp-name{font-family:var(--serif);font-size:16px;color:var(--ink);margin-bottom:5px;line-height:1.3}
+.exp-desc{font-size:12px;color:var(--inkl);line-height:1.5;margin-bottom:11px}
+.exp-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(0,0,0,.05);padding-top:11px}
+.exp-price{font-size:16px;font-weight:500;color:var(--ink)}
+.exp-price span{font-size:11px;color:var(--inkl);font-weight:400}
+.exp-op{font-size:11px;color:var(--inkl);margin-top:2px}
+.exp-res{
+  background:var(--g50);color:var(--g700);border:none;
+  border-radius:var(--rs);padding:6px 13px;font-size:12px;font-weight:500;
+  transition:all .2s;
+}
+.exp-res:hover{background:var(--g500);color:white}
+
+/* ── PACKS ────────────────────────────────────────────────── */
+#sec-packs{background:var(--g900)}
+#sec-packs .st{color:white}
+#sec-packs .ss{color:var(--g100)}
+.packs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.pack-card{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r);padding:22px;transition:all .25s;cursor:pointer;
+}
+.pack-card:hover{background:rgba(255,255,255,.08);transform:translateY(-3px)}
+.pack-card.featured{background:rgba(93,202,165,.1);border-color:var(--g300)}
+.pbadge{display:inline-block;font-size:11px;font-weight:500;border-radius:20px;padding:3px 11px;margin-bottom:12px}
+.pbadge.popular{background:var(--g300);color:var(--g900)}
+.pbadge.rec{background:rgba(93,202,165,.2);color:var(--g300)}
+.pbadge.new{background:rgba(255,255,255,.1);color:rgba(255,255,255,.6)}
+.pack-name{font-family:var(--serif);font-size:20px;color:white;margin-bottom:5px;line-height:1.2}
+.pack-tl{font-size:13px;color:var(--g100);margin-bottom:14px}
+.pack-ul{list-style:none;margin-bottom:18px}
+.pack-ul li{font-size:13px;color:rgba(255,255,255,.7);padding:4px 0;border-bottom:1px solid rgba(255,255,255,.05);display:flex;align-items:center;gap:7px}
+.pack-ul li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--g300);flex-shrink:0}
+.pack-price{font-family:var(--serif);font-size:26px;color:white;margin-bottom:12px}
+.pack-price span{font-family:var(--sans);font-size:12px;color:var(--g100);font-weight:300}
+.pack-btn{
+  width:100%;padding:11px;border-radius:var(--rs);
+  font-size:13px;font-weight:500;font-family:var(--sans);
+  border:1px solid var(--g300);color:var(--g300);background:transparent;transition:all .2s;
+}
+.pack-btn:hover{background:var(--g300);color:var(--g900)}
+.pack-card.featured .pack-btn{background:var(--g300);color:var(--g900);border-color:var(--g300)}
+
+/* ── HOW IT WORKS ─────────────────────────────────────────── */
+#sec-how{background:white}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.step{text-align:center;padding:28px 18px;border-radius:var(--r);border:1px solid rgba(0,0,0,.06);background:var(--sand);transition:transform .2s}
+.step:hover{transform:translateY(-3px)}
+.step-num{
+  width:48px;height:48px;border-radius:50%;
+  font-family:var(--serif);font-size:20px;
+  display:flex;align-items:center;justify-content:center;margin:0 auto 14px;
+}
+.step-num.tour{background:var(--g50);border:2px solid var(--g100);color:var(--g700)}
+.step-num.shop{background:var(--t50);border:2px solid var(--t300);color:var(--t700)}
+.step h3{font-family:var(--serif);font-size:17px;color:var(--ink);margin-bottom:7px}
+.step p{font-size:13px;color:var(--inkl);line-height:1.6}
+
+/* ── SHOP PRODUCTS ────────────────────────────────────────── */
+#sec-shop{background:var(--sand)}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.prod-card{
+  background:white;border-radius:var(--r);overflow:hidden;
+  border:1px solid rgba(0,0,0,.06);
+  transition:transform .25s,box-shadow .25s;cursor:pointer;
+}
+.prod-card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(0,0,0,.11)}
+.prod-img{
+  height:190px;display:flex;align-items:center;
+  justify-content:center;font-size:56px;position:relative;
+  background:var(--sand2);
+}
+.prod-img.pi-textil{background:linear-gradient(135deg,#F4C0D1,#D4537E)}
+.prod-img.pi-joyeria{background:linear-gradient(135deg,#FAC775,#BA7517)}
+.prod-img.pi-ceramica{background:linear-gradient(135deg,#F5C4B3,#993C1D)}
+.prod-img.pi-madera{background:linear-gradient(135deg,#C0DD97,#3B6D11)}
+.prod-img.pi-licor{background:linear-gradient(135deg,#CECBF6,#534AB7)}
+.prod-img.pi-cosmetica{background:linear-gradient(135deg,#9FE1CB,#0F6E56)}
+.prod-img.pi-impreso{background:linear-gradient(135deg,#B5D4F4,#0C447C)}
+.prod-badge-new{
+  position:absolute;top:10px;left:10px;
+  background:var(--t500);color:white;
+  font-size:10px;font-weight:500;border-radius:20px;padding:3px 9px;
+}
+.prod-badge-sold{
+  position:absolute;top:10px;left:10px;
+  background:rgba(0,0,0,.5);color:white;
+  font-size:10px;border-radius:20px;padding:3px 9px;
+}
+.prod-heart{
+  position:absolute;top:10px;right:10px;
+  background:white;border:none;border-radius:50%;
+  width:32px;height:32px;font-size:15px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;opacity:.8;
+}
+.prod-heart:hover{opacity:1;transform:scale(1.1)}
+.prod-heart.liked{color:var(--t500)}
+.prod-body{padding:14px}
+.prod-maker{
+  display:flex;align-items:center;gap:6px;
+  font-size:11px;color:var(--inkl);margin-bottom:6px;
+}
+.maker-dot{width:6px;height:6px;border-radius:50%;background:var(--t500)}
+.prod-tag{font-size:11px;font-weight:500;color:var(--t700);background:var(--t50);border-radius:20px;padding:2px 9px;display:inline-block;margin-bottom:6px}
+.prod-name{font-family:var(--serif);font-size:16px;color:var(--ink);margin-bottom:4px;line-height:1.3}
+.prod-desc{font-size:12px;color:var(--inkl);line-height:1.5;margin-bottom:12px}
+.prod-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(0,0,0,.05);padding-top:11px}
+.prod-price{font-size:17px;font-weight:500;color:var(--ink)}
+.prod-price span{font-size:11px;color:var(--inkl);font-weight:400}
+.add-cart{
+  background:var(--t50);color:var(--t700);border:none;
+  border-radius:var(--rs);padding:7px 13px;font-size:12px;font-weight:500;
+  transition:all .2s;display:flex;align-items:center;gap:5px;
+}
+.add-cart:hover{background:var(--t500);color:white}
+.add-cart.added{background:var(--t500);color:white}
+
+/* ── MAKERS BANNER ────────────────────────────────────────── */
+#sec-makers{background:var(--t900);text-align:center;padding:72px 32px}
+#sec-makers .st{color:white}
+#sec-makers .ss{color:rgba(240,153,123,.85);max-width:500px;margin:6px auto 28px}
+.makers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-bottom:32px}
+.maker-card{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r);padding:16px;display:flex;align-items:center;gap:12px;text-align:left;
+}
+.maker-av{
+  width:42px;height:42px;border-radius:50%;
+  background:rgba(240,153,123,.2);border:1px solid rgba(240,153,123,.3);
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+}
+.maker-name{font-size:13px;font-weight:500;color:white;line-height:1.3}
+.maker-type{font-size:11px;color:rgba(240,153,123,.8);margin-top:2px}
+.join-shop-btn{
+  background:var(--t300);color:var(--t900);border:none;
+  border-radius:var(--rs);padding:13px 32px;font-size:14px;font-weight:500;
+  font-family:var(--sans);transition:all .2s;cursor:pointer;
+}
+.join-shop-btn:hover{background:var(--t50)}
+
+/* ── CROSSELL BANNER ──────────────────────────────────────── */
+#sec-crossell{
+  background:linear-gradient(135deg,var(--g900) 0%,var(--g800) 50%,#1a4a3a 100%);
+  padding:64px 32px;text-align:center;
+}
+#sec-crossell h2{font-family:var(--serif);font-size:clamp(24px,3.5vw,36px);color:white;margin-bottom:10px}
+#sec-crossell p{font-size:15px;color:var(--g100);max-width:480px;margin:0 auto 28px;font-weight:300}
+.crossell-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:580px;margin:0 auto}
+.crossell-card{
+  border-radius:var(--r);padding:24px;text-align:left;cursor:pointer;transition:transform .2s;
+}
+.crossell-card:hover{transform:translateY(-3px)}
+.crossell-card.tour{background:rgba(93,202,165,.12);border:1px solid rgba(93,202,165,.25)}
+.crossell-card.shop{background:rgba(240,153,123,.12);border:1px solid rgba(240,153,123,.25)}
+.cc-icon{font-size:28px;margin-bottom:10px}
+.cc-title{font-family:var(--serif);font-size:18px;margin-bottom:4px}
+.cc-title.tour{color:var(--g300)}
+.cc-title.shop{color:var(--t300)}
+.cc-sub{font-size:12px;color:rgba(255,255,255,.6);line-height:1.5;margin-bottom:12px}
+.cc-btn{font-size:12px;font-weight:500;display:flex;align-items:center;gap:5px}
+.cc-btn.tour{color:var(--g300)}
+.cc-btn.shop{color:var(--t300)}
+
+/* ── OPERATORS ────────────────────────────────────────────── */
+#sec-ops{background:var(--sand)}
+.op-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:12px}
+.op-card{
+  background:white;border:1px solid rgba(0,0,0,.06);
+  border-radius:var(--r);padding:16px;
+  display:flex;align-items:center;gap:12px;
+  transition:box-shadow .2s;
+}
+.op-card:hover{box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.op-av{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--g50);border:1px solid var(--g100);
+  display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;
+}
+.op-name{font-size:13px;font-weight:500;color:var(--ink);line-height:1.3}
+.op-type{font-size:11px;color:var(--inkl);margin-top:2px;display:flex;align-items:center;gap:4px}
+.op-dot{width:5px;height:5px;border-radius:50%;background:var(--g500)}
+
+/* ── JOIN TOUR ────────────────────────────────────────────── */
+#sec-join{background:var(--g800);text-align:center;padding:72px 32px;position:relative;overflow:hidden}
+#sec-join::after{content:'';position:absolute;bottom:-60px;right:-60px;width:280px;height:280px;border-radius:50%;border:1px solid rgba(93,202,165,.1);pointer-events:none}
+#sec-join h2{font-family:var(--serif);font-size:clamp(24px,3.5vw,38px);color:white;margin-bottom:10px}
+#sec-join p{font-size:15px;color:var(--g100);max-width:480px;margin:0 auto 28px;font-weight:300}
+.jbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.jbtn-p{background:var(--g300);color:var(--g900);border:none;border-radius:var(--rs);padding:13px 30px;font-size:14px;font-weight:500;font-family:var(--sans);transition:all .2s;cursor:pointer}
+.jbtn-p:hover{background:var(--g100)}
+.jbtn-s{background:transparent;color:var(--g100);border:1px solid rgba(93,202,165,.4);border-radius:var(--rs);padding:13px 30px;font-size:14px;font-family:var(--sans);transition:all .2s;cursor:pointer}
+.jbtn-s:hover{border-color:var(--g300);color:var(--g300)}
+
+/* ── FOOTER ───────────────────────────────────────────────── */
+footer{background:var(--g900);padding:40px 32px 22px;color:rgba(255,255,255,.45)}
+.ft{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;flex-wrap:wrap;gap:22px}
+.flogo{font-family:var(--serif);font-size:22px;color:white;margin-bottom:6px}
+.flogo span{color:var(--g300);font-style:italic}
+.ftagline{font-size:12px;color:var(--g100)}
+.flinks{display:flex;flex-direction:column;gap:7px}
+.flinks a{font-size:13px;color:rgba(255,255,255,.45);transition:color .2s}
+.flinks a:hover{color:var(--g300)}
+.fcontact p{font-size:13px;color:rgba(255,255,255,.45);margin-bottom:4px}
+.fcontact a{color:var(--g300)}
+.fb2{border-top:1px solid rgba(255,255,255,.08);padding-top:18px;display:flex;justify-content:space-between;font-size:11px;flex-wrap:wrap;gap:6px}
+
+/* ── CART SIDEBAR ─────────────────────────────────────────── */
+#cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:400;display:none;backdrop-filter:blur(3px)}
+#cart-overlay.open{display:block}
+#cart-panel{
+  position:fixed;top:0;right:0;bottom:0;width:360px;max-width:95vw;
+  background:white;z-index:401;
+  display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .3s ease;
+}
+#cart-panel.open{transform:translateX(0)}
+.cart-header{
+  padding:20px 20px 16px;border-bottom:1px solid rgba(0,0,0,.07);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.cart-header h3{font-family:var(--serif);font-size:20px;color:var(--ink)}
+.cart-close{background:var(--sand);border:none;border-radius:50%;width:32px;height:32px;font-size:17px;cursor:pointer;color:var(--inkl);display:flex;align-items:center;justify-content:center}
+.cart-items{flex:1;overflow-y:auto;padding:16px 20px}
+.cart-empty{text-align:center;padding:40px 0;color:var(--inkl)}
+.cart-empty .ce-icon{font-size:40px;margin-bottom:12px}
+.cart-item{display:flex;gap:12px;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid rgba(0,0,0,.06)}
+.ci-img{width:56px;height:56px;border-radius:var(--rs);background:var(--sand);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.ci-info{flex:1}
+.ci-name{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:3px}
+.ci-maker{font-size:11px;color:var(--inkl)}
+.ci-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.ci-price{font-size:14px;font-weight:500;color:var(--ink)}
+.ci-qty{display:flex;align-items:center;gap:8px;font-size:13px}
+.ci-qty button{background:var(--sand);border:none;border-radius:50%;width:24px;height:24px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.ci-qty button:hover{background:var(--sand3)}
+.cart-footer{padding:16px 20px;border-top:1px solid rgba(0,0,0,.07)}
+.cart-total{display:flex;justify-content:space-between;margin-bottom:14px;font-size:15px}
+.cart-total span:last-child{font-weight:500;font-size:17px}
+.cart-checkout{
+  width:100%;background:var(--t500);color:white;border:none;
+  border-radius:var(--rs);padding:14px;font-size:14px;font-weight:500;
+  font-family:var(--sans);transition:background .2s;cursor:pointer;
+}
+.cart-checkout:hover{background:var(--t700)}
+
+/* ── MODAL ────────────────────────────────────────────────── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(4,52,44,.82);z-index:500;align-items:center;justify-content:center;padding:24px;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal{background:white;border-radius:var(--r);max-width:460px;width:100%;padding:28px;position:relative;animation:mIn .3s ease}
+@keyframes mIn{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-x{position:absolute;top:14px;right:14px;background:var(--sand);border:none;border-radius:50%;width:30px;height:30px;font-size:16px;cursor:pointer;color:var(--inkl);display:flex;align-items:center;justify-content:center}
+.modal-x:hover{background:var(--sand3)}
+.modal-tag{font-size:11px;border-radius:20px;padding:3px 10px;display:inline-block;margin-bottom:10px}
+.modal-tag.tour{color:var(--g700);background:var(--g50)}
+.modal-tag.shop{color:var(--t700);background:var(--t50)}
+.modal h2{font-family:var(--serif);font-size:22px;color:var(--ink);margin-bottom:8px}
+.modal p{font-size:14px;color:var(--inkl);line-height:1.6;margin-bottom:18px}
+.modal-meta{display:flex;gap:18px;margin-bottom:16px}
+.mmi strong{display:block;font-size:15px;color:var(--ink);font-weight:500}
+.mmi span{font-size:12px;color:var(--inkl)}
+.modal-price{font-family:var(--serif);font-size:26px;color:var(--ink);margin-bottom:18px}
+.modal-price small{font-family:var(--sans);font-size:13px;color:var(--inkl);font-weight:300}
+.mform input,.mform select,.mform textarea{
+  width:100%;padding:11px 13px;border:1px solid rgba(0,0,0,.14);
+  border-radius:var(--rs);font-family:var(--sans);font-size:14px;
+  color:var(--ink);margin-bottom:9px;outline:none;transition:border-color .2s;background:white;
+}
+.mform input:focus,.mform select:focus,.mform textarea:focus{border-color:var(--g500)}
+.mform input.shop:focus,.mform select.shop:focus{border-color:var(--t500)}
+.msubmit{
+  width:100%;border:none;border-radius:var(--rs);padding:13px;
+  font-size:14px;font-weight:500;font-family:var(--sans);cursor:pointer;transition:background .2s;color:white;
+}
+.msubmit.tour{background:var(--g500)}.msubmit.tour:hover{background:var(--g700)}
+.msubmit.shop{background:var(--t500)}.msubmit.shop:hover{background:var(--t700)}
+
+/* ── ANIMATIONS ───────────────────────────────────────────── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.fu{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.fu.vis{opacity:1;transform:translateY(0)}
+.hero-badge,.hero-h1,.hero-sub,.hero-search,.hero-stats{animation:fadeUp .8s ease both}
+.hero-h1{animation-delay:.1s}.hero-sub{animation-delay:.2s}
+.hero-search{animation-delay:.3s}.hero-stats{animation-delay:.4s}
+
+/* ── RESPONSIVE ───────────────────────────────────────────── */
+@media(max-width:720px){
+  section{padding:52px 18px}
+  nav{padding:0 16px}
+  #topbar{padding:6px 16px}
+  .mode-switcher{display:none}
+  .crossell-cards{grid-template-columns:1fr}
+  .hero-stats{gap:20px;flex-wrap:wrap;justify-content:center}
+  .sh{flex-direction:column;align-items:flex-start;gap:10px}
+  .ft{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div id="topbar">
+  <div class="topbar-left" data-i="topbar">Valdivia, Región de Los Ríos · Chile</div>
+  <div class="topbar-right">
+    <button class="lang-btn active" onclick="setLang('es')">ES</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Ríos <span>&</span> Rutas</div>
+  <div class="mode-switcher">
+    <button class="mode-btn tour active" onclick="setMode('tour')" id="btn-tour">
+      <span class="mode-dot"></span>
+      <span data-i="mode_tour">Experiencias & Tours</span>
+    </button>
+    <button class="mode-btn shop" onclick="setMode('shop')" id="btn-shop">
+      <span class="mode-dot"></span>
+      <span data-i="mode_shop">Tienda del Sur</span>
+    </button>
+  </div>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="toggleCart()">
+      🛍️ <span data-i="cart_label">Carrito</span>
+      <div class="cart-count" id="cart-count">0</div>
+    </button>
+    <a class="nav-cta tour" id="nav-cta" href="#sec-tour" data-i="nav_cta">Reservar ahora</a>
+  </div>
+</nav>
+
+<!-- ═══════════════ TOUR WORLD ═══════════════ -->
+<div id="world-tour">
+
+  <!-- HERO TOUR -->
+  <section id="hero-tour">
+    <div class="hero-badge tour" data-i="hero_badge_tour">Turismo local · Valdivia · Chile</div>
+    <h1 class="hero-h1 tour" data-i="hero_h1_tour">Descubre el sur de Chile <em>con quienes lo conocen</em> de verdad</h1>
+    <p class="hero-sub tour" data-i="hero_sub_tour">Conectamos viajeros con los mejores operadores locales. Experiencias únicas, packs a medida, impacto real en la comunidad.</p>
+    <div class="hero-search">
+      <select id="hero-cat">
+        <option data-i="cat_nature">Naturaleza y ecoturismo</option>
+        <option data-i="cat_culture">Cultura e historia</option>
+        <option data-i="cat_food">Gastronomía local</option>
+        <option data-i="cat_adventure">Aventura y deporte</option>
+        <option data-i="cat_community">Comunidades mapuche</option>
+      </select>
+      <button class="hero-search-btn tour" onclick="document.getElementById('sec-tour').scrollIntoView({behavior:'smooth'})" data-i="hero_btn_tour">Explorar →</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">18+</div><div class="label tour" data-i="stat_ops">Operadores locales</div></div>
+      <div class="hero-stat"><div class="num">40+</div><div class="label tour" data-i="stat_exp">Experiencias únicas</div></div>
+      <div class="hero-stat"><div class="num">100%</div><div class="label tour" data-i="stat_impact">Impacto local</div></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCES -->
+  <section id="sec-tour">
+    <div class="sh fu">
+      <div>
+        <div class="sl tour" data-i="exp_label">Lo que puedes vivir</div>
+        <div class="st" data-i="exp_title">Experiencias individuales</div>
+        <div class="ss" data-i="exp_sub">Elige una actividad o combínalas en un pack a tu medida</div>
+      </div>
+      <a href="#" class="see-all tour" data-i="see_all_tour">Ver todas →</a>
+    </div>
+    <div class="filters fu" id="exp-filters">
+      <button class="fb tour active" onclick="filterExp('all',this)" data-i="f_all">Todas</button>
+      <button class="fb tour" onclick="filterExp('naturaleza',this)" data-i="f_nature">Naturaleza</button>
+      <button class="fb tour" onclick="filterExp('cultura',this)" data-i="f_culture">Cultura</button>
+      <button class="fb tour" onclick="filterExp('gastronomia',this)" data-i="f_food">Gastronomía</button>
+      <button class="fb tour" onclick="filterExp('aventura',this)" data-i="f_adventure">Aventura</button>
+    </div>
+    <div class="exp-grid fu" id="exp-grid"></div>
+  </section>
+
+  <!-- PACKS -->
+  <section id="sec-packs">
+    <div class="sh fu">
+      <div>
+        <div class="sl tour" style="color:var(--g300)" data-i="packs_label">Para quienes quieren más</div>
+        <div class="st" data-i="packs_title">Packs curados</div>
+        <div class="ss" data-i="packs_sub">Combinaciones diseñadas para vivir Valdivia en profundidad</div>
+      </div>
+    </div>
+    <div class="packs-grid fu" id="packs-grid"></div>
+  </section>
+
+  <!-- HOW TOUR -->
+  <section id="sec-how">
+    <div class="sh fu" style="margin-bottom:40px">
+      <div>
+        <div class="sl tour" data-i="how_label">Simple y transparente</div>
+        <div class="st" data-i="how_title">¿Cómo funciona?</div>
+        <div class="ss" data-i="how_sub">Reservar es fácil. Nosotros coordinamos todo con los operadores locales.</div>
+      </div>
+    </div>
+    <div class="steps-grid fu">
+      <div class="step"><div class="step-num tour">1</div><h3 data-i="step1_h">Elige tu experiencia</h3><p data-i="step1_p">Explora el catálogo o déjanos recomendarte el pack ideal según tu tiempo disponible.</p></div>
+      <div class="step"><div class="step-num tour">2</div><h3 data-i="step2_h">Reserva en línea</h3><p data-i="step2_p">Confirma fecha e ingresa tus datos. Recibes confirmación inmediata por correo.</p></div>
+      <div class="step"><div class="step-num tour">3</div><h3 data-i="step3_h">Nosotros coordinamos</h3><p data-i="step3_p">Gestionamos la logística con cada operador. Tú solo tienes que llegar y disfrutar.</p></div>
+      <div class="step"><div class="step-num tour">4</div><h3 data-i="step4_h">Vive la experiencia</h3><p data-i="step4_p">Guías locales certificados y operadores comprometidos con el territorio valdiviano.</p></div>
+    </div>
+  </section>
+
+  <!-- OPERATORS -->
+  <section id="sec-ops">
+    <div class="sh fu">
+      <div>
+        <div class="sl tour" data-i="ops_label">Quiénes hacen posible esto</div>
+        <div class="st" data-i="ops_title">Operadores verificados</div>
+        <div class="ss" data-i="ops_sub">Solo trabajamos con actores locales comprometidos con el turismo responsable</div>
+      </div>
+    </div>
+    <div class="op-grid fu" id="op-grid"></div>
+  </section>
+
+  <!-- CROSSELL → SHOP -->
+  <section id="sec-crossell">
+    <h2 class="fu" data-i="cross_h">¿Quieres llevarte el sur a casa?</h2>
+    <p class="fu" data-i="cross_p">Después de vivir Valdivia, descubre la Tienda del Sur — productos artesanales de emprendedores locales que puedes llevar contigo.</p>
+    <div class="crossell-cards fu">
+      <div class="crossell-card tour">
+        <div class="cc-icon">🌿</div>
+        <div class="cc-title tour" data-i="cross_tour_t">Sigues explorando</div>
+        <div class="cc-sub" data-i="cross_tour_s">40+ experiencias únicas en la Región de Los Ríos con guías locales certificados.</div>
+        <div class="cc-btn tour" onclick="document.getElementById('sec-tour').scrollIntoView({behavior:'smooth'})">Ver experiencias →</div>
+      </div>
+      <div class="crossell-card shop" onclick="setMode('shop')">
+        <div class="cc-icon">🛍️</div>
+        <div class="cc-title shop" data-i="cross_shop_t">Tienda del Sur</div>
+        <div class="cc-sub" data-i="cross_shop_s">Textiles mapuche, joyería en plata, cerámica, madera nativa y más — directo del artesano.</div>
+        <div class="cc-btn shop">Ir a la tienda →</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN TOUR -->
+  <section id="sec-join">
+    <h2 class="fu" data-i="join_h">¿Eres operador turístico en Valdivia?</h2>
+    <p class="fu" data-i="join_p">Únete a nuestra red y llega a viajeros nacionales e internacionales. Sin costos fijos — solo cobramos cuando hay reserva efectiva.</p>
+    <div class="jbtns fu">
+      <button class="jbtn-p" onclick="openModal('join-tour')" data-i="join_btn1">Quiero unirme como operador</button>
+      <button class="jbtn-s" onclick="document.getElementById('sec-how').scrollIntoView({behavior:'smooth'})" data-i="join_btn2">Conocer más</button>
+    </div>
+  </section>
+
+</div><!-- /world-tour -->
+
+<!-- ═══════════════ SHOP WORLD ═══════════════ -->
+<div id="world-shop" style="display:none">
+
+  <!-- HERO SHOP -->
+  <section id="hero-shop">
+    <div class="hero-badge shop" data-i="hero_badge_shop">Emprendedores locales · Sur de Chile</div>
+    <h1 class="hero-h1 shop" data-i="hero_h1_shop">Artesanía del sur, <em>directo del creador</em> a tu puerta</h1>
+    <p class="hero-sub shop" data-i="hero_sub_shop">Textiles mapuche, joyería en plata, cerámica, madera nativa y más — cada producto tiene una historia y un origen real.</p>
+    <div class="hero-search">
+      <input type="text" id="shop-search" placeholder="Buscar productos..." oninput="filterProducts()" data-i-ph="search_ph">
+      <button class="hero-search-btn shop" onclick="filterProducts()" data-i="hero_btn_shop">Buscar →</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">30+</div><div class="label shop" data-i="stat_makers">Emprendedores</div></div>
+      <div class="hero-stat"><div class="num">120+</div><div class="label shop" data-i="stat_prods">Productos únicos</div></div>
+      <div class="hero-stat"><div class="num">100%</div><div class="label shop" data-i="stat_local">Origen local</div></div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="sec-shop">
+    <div class="sh fu">
+      <div>
+        <div class="sl shop" data-i="prod_label">Del sur a tu puerta</div>
+        <div class="st" data-i="prod_title">Productos artesanales</div>
+        <div class="ss" data-i="prod_sub">Cada compra apoya directamente a un emprendedor de la Región de Los Ríos</div>
+      </div>
+      <a href="#" class="see-all shop" data-i="see_all_shop">Ver todos →</a>
+    </div>
+    <div class="filters fu" id="prod-filters">
+      <button class="fb shop active" onclick="filterProds('all',this)" data-i="pf_all">Todos</button>
+      <button class="fb shop" onclick="filterProds('textil',this)" data-i="pf_textil">Textiles</button>
+      <button class="fb shop" onclick="filterProds('joyeria',this)" data-i="pf_joyeria">Joyería</button>
+      <button class="fb shop" onclick="filterProds('ceramica',this)" data-i="pf_cer">Cerámica</button>
+      <button class="fb shop" onclick="filterProds('madera',this)" data-i="pf_wood">Madera</button>
+      <button class="fb shop" onclick="filterProds('licor',this)" data-i="pf_licor">Licores</button>
+      <button class="fb shop" onclick="filterProds('cosmetica',this)" data-i="pf_cos">Cosmética</button>
+      <button class="fb shop" onclick="filterProds('impreso',this)" data-i="pf_print">Ilustración</button>
+    </div>
+    <div class="prod-grid fu" id="prod-grid"></div>
+  </section>
+
+  <!-- HOW SHOP -->
+  <section id="sec-how-shop" style="background:white">
+    <div class="sh fu" style="margin-bottom:40px">
+      <div>
+        <div class="sl shop" data-i="hows_label">Fácil y seguro</div>
+        <div class="st" data-i="hows_title">¿Cómo comprar?</div>
+        <div class="ss" data-i="hows_sub">Tu pedido llega directamente desde el taller del artesano hasta tu puerta.</div>
+      </div>
+    </div>
+    <div class="steps-grid fu">
+      <div class="step"><div class="step-num shop">1</div><h3 data-i="shops1_h">Elige tus productos</h3><p data-i="shops1_p">Filtra por categoría, lee la historia de cada creador y agrega al carrito lo que te inspire.</p></div>
+      <div class="step"><div class="step-num shop">2</div><h3 data-i="shops2_h">Pago seguro</h3><p data-i="shops2_p">Paga con tarjeta de crédito, débito o transferencia. Tus datos están protegidos.</p></div>
+      <div class="step"><div class="step-num shop">3</div><h3 data-i="shops3_h">Preparamos tu pedido</h3><p data-i="shops3_p">El artesano prepara tu pedido con cuidado. Te avisamos cuando está listo para despacho.</p></div>
+      <div class="step"><div class="step-num shop">4</div><h3 data-i="shops4_h">Llega a tu puerta</h3><p data-i="shops4_p">Despacho a todo Chile. Para envíos internacionales contáctanos directamente.</p></div>
+    </div>
+  </section>
+
+  <!-- MAKERS -->
+  <section id="sec-makers">
+    <div class="sl shop" style="color:var(--t300);text-align:center;margin-bottom:8px" data-i="makers_label">La gente detrás de cada producto</div>
+    <div class="st" style="text-align:center;color:white;margin-bottom:6px" data-i="makers_title">Emprendedores locales</div>
+    <div class="ss" data-i="makers_sub">Cada emprendedor tiene una historia. Al comprar en la Tienda del Sur, la apoyas directamente.</div>
+    <div class="makers-grid fu" id="makers-grid"></div>
+    <button class="join-shop-btn fu" onclick="openModal('join-shop')" data-i="makers_join">¿Eres emprendedor? Únete a la tienda →</button>
+  </section>
+
+  <!-- CROSSELL → TOUR -->
+  <section id="sec-crossell2" style="background:linear-gradient(135deg,var(--t900) 0%,#3a1a0a 100%);padding:64px 32px;text-align:center">
+    <h2 style="font-family:var(--serif);font-size:clamp(22px,3.5vw,34px);color:white;margin-bottom:10px" class="fu" data-i="cross2_h">¿Quieres vivir de dónde vienen estos productos?</h2>
+    <p style="font-size:15px;color:rgba(240,153,123,.85);max-width:460px;margin:0 auto 28px;font-weight:300" class="fu" data-i="cross2_p">Reserva una experiencia en Valdivia y conoce en persona a los artesanos, comunidades y paisajes que dan vida a la Tienda del Sur.</p>
+    <div class="crossell-cards fu" style="max-width:500px;margin:0 auto">
+      <div class="crossell-card shop">
+        <div class="cc-icon">🛍️</div>
+        <div class="cc-title shop" data-i="cross2_shop_t">Seguir comprando</div>
+        <div class="cc-sub" data-i="cross2_shop_s">120+ productos artesanales de emprendedores locales que puedes llevar a casa.</div>
+        <div class="cc-btn shop" onclick="document.getElementById('sec-shop').scrollIntoView({behavior:'smooth'})">Ver productos →</div>
+      </div>
+      <div class="crossell-card tour" onclick="setMode('tour')">
+        <div class="cc-icon">🌿</div>
+        <div class="cc-title tour" data-i="cross2_tour_t">Experiencias & Tours</div>
+        <div class="cc-sub" data-i="cross2_tour_s">Kayak, trekking, gastronomía, cultura mapuche — vive el sur con guías locales.</div>
+        <div class="cc-btn tour">Reservar experiencia →</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN SHOP -->
+  <section style="background:var(--t800,#712B13);text-align:center;padding:72px 32px;background:var(--t700)">
+    <h2 style="font-family:var(--serif);font-size:clamp(22px,3.5vw,36px);color:white;margin-bottom:10px" class="fu" data-i="joins_h">¿Eres emprendedor local en la Región de Los Ríos?</h2>
+    <p style="font-size:15px;color:rgba(240,153,123,.9);max-width:460px;margin:0 auto 28px;font-weight:300" class="fu" data-i="joins_p">Vende tus productos a turistas nacionales e internacionales. Sin costo fijo — solo cobramos una pequeña comisión por venta efectiva.</p>
+    <div class="jbtns fu">
+      <button style="background:var(--t300);color:var(--t900);border:none;border-radius:var(--rs);padding:13px 30px;font-size:14px;font-weight:500;font-family:var(--sans);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--t50)'" onmouseout="this.style.background='var(--t300)'" onclick="openModal('join-shop')" data-i="joins_btn1">Quiero vender en la tienda</button>
+      <button style="background:transparent;color:rgba(240,153,123,.8);border:1px solid rgba(240,153,123,.35);border-radius:var(--rs);padding:13px 30px;font-size:14px;font-family:var(--sans);cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--t300)';this.style.color='var(--t300)'" onmouseout="this.style.borderColor='rgba(240,153,123,.35)';this.style.color='rgba(240,153,123,.8)'" onclick="document.getElementById('sec-how-shop').scrollIntoView({behavior:'smooth'})" data-i="joins_btn2">Conocer las condiciones</button>
+    </div>
+  </section>
+
+</div><!-- /world-shop -->
+
+<!-- FOOTER (shared) -->
+<footer>
+  <div class="ft">
+    <div>
+      <div class="flogo">Ríos <span>&</span> Rutas</div>
+      <div class="ftagline" data-i="footer_tl">Turismo consciente & Tienda del Sur · Valdivia, Chile</div>
+    </div>
+    <div class="flinks">
+      <a href="#" onclick="setMode('tour')" data-i="footer_exp">Experiencias & Tours</a>
+      <a href="#" onclick="setMode('shop')" data-i="footer_shop">Tienda del Sur</a>
+      <a href="#" onclick="openModal('join-tour')" data-i="footer_join_tour">Únete como operador</a>
+      <a href="#" onclick="openModal('join-shop')" data-i="footer_join_shop">Únete como emprendedor</a>
+    </div>
+    <div class="fcontact">
+      <p data-i="footer_contact">Contacto</p>
+      <p><a href="mailto:hola@riosyrutas.cl">hola@riosyrutas.cl</a></p>
+      <p><a href="https://wa.me/56900000000">WhatsApp</a></p>
+    </div>
+  </div>
+  <div class="fb2">
+    <span>© 2025 Ríos & Rutas. <span data-i="footer_rights">Todos los derechos reservados.</span></span>
+    <span data-i="footer_made">Hecho con propósito en Valdivia.</span>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div id="cart-overlay" onclick="toggleCart()"></div>
+<div id="cart-panel">
+  <div class="cart-header">
+    <h3 data-i="cart_title">Tu carrito</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-total">
+      <span data-i="cart_total">Total</span>
+      <span id="cart-total-val">$0</span>
+    </div>
+    <button class="cart-checkout" onclick="openModal('checkout')" data-i="cart_checkout">Proceder al pago</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+/* ─── DATA ────────────────────────────────── */
+const EXPS = [
+  {id:1,emoji:'🛶',cat:'naturaleza',imgC:'ei-nature',nameEs:'Kayak en Río Cruces',nameEn:'Kayaking on Río Cruces',tagEs:'Naturaleza',tagEn:'Nature',descEs:'Recorre el humedal más importante del sur, hábitat del cisne de cuello negro. Guía biólogo certificado.',descEn:'Explore the south\'s most important wetland, home to the black-necked swan. Certified biologist guide.',price:'$35.000',dur:'3h',op:'Kayak Valdivia'},
+  {id:2,emoji:'🏰',cat:'cultura',imgC:'ei-cultura',nameEs:'Fuertes Coloniales de Corral',nameEn:'Colonial Forts of Corral',tagEs:'Cultura',tagEn:'Culture',descEs:'Navega al Castillo de San Sebastián y revive la historia del siglo XVII en los "castillos del fin del mundo".',descEn:'Sail to San Sebastián Castle and relive 17th-century colonial history at the "end of the world castles".',price:'$37.000',dur:'5h',op:'Navegación Corral'},
+  {id:3,emoji:'🍺',cat:'gastronomia',imgC:'ei-gastro',nameEs:'Ruta Cervecera Valdiviana',nameEn:'Valdivia Craft Beer Trail',tagEs:'Gastronomía',tagEn:'Gastronomy',descEs:'Visita Kunstmann y productores artesanales. Cata guiada con maridaje de gastronomía valdiviana.',descEn:'Visit Kunstmann and local craft breweries. Guided tasting with traditional Valdivian cuisine.',price:'$28.000',dur:'3h',op:'Sabores del Sur'},
+  {id:4,emoji:'🌋',cat:'naturaleza',imgC:'ei-nature',nameEs:'Reserva Biológica Huilo Huilo',nameEn:'Huilo Huilo Biological Reserve',tagEs:'Ecoturismo',tagEn:'Ecotourism',descEs:'Bosque templado lluvioso, cascadas y fauna endémica. Patrimonio de la Biosfera UNESCO.',descEn:'Temperate rainforest, waterfalls and endemic wildlife. UNESCO Biosphere Reserve.',price:'$65.000',dur:'8h',op:'Guía de Los Ríos'},
+  {id:5,emoji:'🦜',cat:'naturaleza',imgC:'ei-nature',nameEs:'Avistamiento de Aves',nameEn:'Bird Watching',tagEs:'Ecoturismo',tagEn:'Ecotourism',descEs:'Observa más de 60 especies en el Santuario Natural Carlos Andwanter. Ornitólogo certificado.',descEn:'Spot 60+ species in the Carlos Andwanter Nature Sanctuary. Certified ornithologist.',price:'$22.000',dur:'2.5h',op:'BioSur'},
+  {id:6,emoji:'🏡',cat:'cultura',imgC:'ei-cultura',nameEs:'Experiencia Mapuche en Punucapa',nameEn:'Mapuche Experience in Punucapa',tagEs:'Comunidad',tagEn:'Community',descEs:'Navegación fluvial y visita a comunidad huilliche. Chicha artesanal y gastronomía local.',descEn:'River navigation and huilliche community visit. Local chicha and traditional cuisine.',price:'$30.000',dur:'4h',op:'Turismo Punucapa'},
+  {id:7,emoji:'🌿',cat:'aventura',imgC:'ei-aventura',nameEs:'Trekking Parque Oncol',nameEn:'Oncol Park Trekking',tagEs:'Trekking',tagEn:'Trekking',descEs:'Senderos en bosque costero con vistas al Pacífico. Flora y fauna nativa del bosque valdiviano.',descEn:'Coastal forest trails with Pacific Ocean views. Native flora and fauna.',price:'$35.000',dur:'6h',op:'Guía de Los Ríos'},
+  {id:8,emoji:'🌅',cat:'aventura',imgC:'ei-aventura',nameEs:'Surf en Niebla',nameEn:'Surf Lessons in Niebla',tagEs:'Aventura',tagEn:'Adventure',descEs:'Clases de surf en la bahía de Niebla con instructores locales certificados. Equipamiento incluido.',descEn:'Surf lessons in Niebla bay with certified local instructors. All equipment included.',price:'$40.000',dur:'3h',op:'Mar de Niebla'},
+];
+
+const PACKS = [
+  {nameEs:'Valdivia Esencial',nameEn:'Essential Valdivia',tlEs:'Perfecto para 1–2 días',tlEn:'Perfect for 1–2 days',badge:'popular',bdEs:'Más vendido',bdEn:'Best seller',featured:false,
+   itemsEs:['City tour histórico + Niebla','Navegación Corral–Mancera','Cata cerveza Kunstmann'],itemsEn:['Historic city tour + Niebla','Corral–Mancera boat tour','Kunstmann beer tasting'],price:'$75.000'},
+  {nameEs:'Naturaleza Profunda',nameEn:'Deep Nature',tlEs:'El favorito del viajero consciente',tlEn:'The conscious traveler\'s favorite',badge:'rec',bdEs:'Recomendado',bdEn:'Recommended',featured:true,
+   itemsEs:['Kayak en humedal Río Cruces','Huilo Huilo día completo','Avistamiento aves con biólogo','Almuerzo en comunidad Punucapa'],itemsEn:['Wetland kayaking Río Cruces','Huilo Huilo full day','Bird watching with biologist','Lunch at Punucapa community'],price:'$145.000'},
+  {nameEs:'Cultura & Sabores',nameEn:'Culture & Flavors',tlEs:'Historia, gastronomía y gente local',tlEn:'History, gastronomy & local people',badge:'new',bdEs:'Nuevo',bdEn:'New',featured:false,
+   itemsEs:['Experiencia mapuche Punucapa','Ruta cervecera valdiviana','Cena en familia local','Mercado fluvial al amanecer'],itemsEn:['Mapuche experience Punucapa','Valdivia craft beer trail','Dinner at a local family home','Dawn river market visit'],price:'$95.000'},
+];
+
+const PRODUCTS = [
+  {id:101,emoji:'🧣',cat:'textil',imgC:'pi-textil',isNew:true,nameEs:'Manta tejida a telar mapuche',nameEn:'Handloom Mapuche blanket',tagEs:'Textil',tagEn:'Textile',descEs:'Tejida a mano en telar por artesanas huilliche de Panguipulli. Lana de oveja con tintes naturales.',descEn:'Hand-woven on a loom by huilliche artisans from Panguipulli. Sheep wool with natural dyes.',price:85000,priceStr:'$85.000',maker:'Telar Panguipulli'},
+  {id:102,emoji:'💍',cat:'joyeria',imgC:'pi-joyeria',isNew:false,nameEs:'Aros de plata con chaquiras',nameEn:'Silver earrings with beads',tagEs:'Joyería',tagEn:'Jewelry',descEs:'Plata 950 con incrustaciones de chaquiras azules. Diseño inspirado en la cosmovisión mapuche.',descEn:'950 silver with blue bead inlays. Design inspired by the Mapuche worldview.',price:38000,priceStr:'$38.000',maker:'Platería del Sur'},
+  {id:103,emoji:'🏺',cat:'ceramica',imgC:'pi-ceramica',isNew:false,nameEs:'Bowl de greda valdiviana',nameEn:'Valdivian clay bowl',tagEs:'Cerámica',tagEn:'Ceramics',descEs:'Greda local trabajada a mano. Apta para uso culinario. Diseños inspirados en el Río Cruces.',descEn:'Handcrafted local clay. Food safe. Designs inspired by the Río Cruces wetland.',price:28000,priceStr:'$28.000',maker:'Greda Sur'},
+  {id:104,emoji:'🪵',cat:'madera',imgC:'pi-madera',isNew:true,nameEs:'Tabla de roble para cocina',nameEn:'Oak wood cutting board',tagEs:'Madera',tagEn:'Wood',descEs:'Madera nativa de roble valdiviano. Acabado en aceite de linaza. Hecha a mano en Valdivia.',descEn:'Native Valdivian oak. Linseed oil finish. Handmade in Valdivia.',price:42000,priceStr:'$42.000',maker:'Madera Nativa VDV'},
+  {id:105,emoji:'🍶',cat:'licor',imgC:'pi-licor',isNew:false,nameEs:'Licor artesanal de murtilla',nameEn:'Murtilla berry liqueur',tagEs:'Licor',tagEn:'Spirits',descEs:'Fruta nativa del bosque valdiviano. Producción artesanal limitada. 250ml — apto para courier.',descEn:'Native Valdivian forest berry. Limited artisanal production. 250ml — courier-safe packaging.',price:22000,priceStr:'$22.000',maker:'Destilados del Bosque'},
+  {id:106,emoji:'🧴',cat:'cosmetica',imgC:'pi-cosmetica',isNew:false,nameEs:'Jabón de aromo valdiviano',nameEn:'Valdivian aromo soap',tagEs:'Cosmética',tagEn:'Cosmetics',descEs:'Elaborado con flores de aromo, aceite de oliva y arcilla del río. Sin parabenos ni químicos.',descEn:'Made with aromo flowers, olive oil and river clay. Paraben-free and chemical-free.',price:12000,priceStr:'$12.000',maker:'Naturales Cruces'},
+  {id:107,emoji:'🖼️',cat:'impreso',imgC:'pi-impreso',isNew:true,nameEs:'Lámina ilustrada — Valdiviascape',nameEn:'Illustrated print — Valdiviascape',tagEs:'Ilustración',tagEn:'Illustration',descEs:'Ilustración original de Valdivia y sus ríos. Impresión giclée A3. Firmada por la artista.',descEn:'Original illustration of Valdivia and its rivers. A3 giclée print. Artist-signed.',price:25000,priceStr:'$25.000',maker:'Paula Ilustra'},
+  {id:108,emoji:'🧶',cat:'textil',imgC:'pi-textil',isNew:false,nameEs:'Bolso de lana natural',nameEn:'Natural wool bag',tagEs:'Textil',tagEn:'Textile',descEs:'Tejido a crochet con lana de oveja sin teñir. Asas de cuero vegetal. Diseño geométrico mapuche.',descEn:'Crocheted with undyed sheep wool. Vegan leather handles. Mapuche geometric design.',price:55000,priceStr:'$55.000',maker:'Telar Panguipulli'},
+  {id:109,emoji:'🥣',cat:'ceramica',imgC:'pi-ceramica',isNew:false,nameEs:'Set de tazas de greda (x2)',nameEn:'Clay mug set (x2)',tagEs:'Cerámica',tagEn:'Ceramics',descEs:'Par de tazas en greda valdiviana. 300ml cada una. Tonos naturales con detalle esmalte verde.',descEn:'Pair of Valdivian clay mugs. 300ml each. Natural tones with green enamel detail.',price:32000,priceStr:'$32.000',maker:'Greda Sur'},
+  {id:110,emoji:'💎',cat:'joyeria',imgC:'pi-joyeria',isNew:true,nameEs:'Trarilonko en plata y lana',nameEn:'Trarilonko silver & wool',tagEs:'Joyería',tagEn:'Jewelry',descEs:'Diadema ceremonial mapuche en plata 950 con trenzado de lana de colores naturales.',descEn:'Mapuche ceremonial headband in 950 silver with natural-colored wool braid.',price:95000,priceStr:'$95.000',maker:'Platería del Sur'},
+  {id:111,emoji:'🌲',cat:'madera',imgC:'pi-madera',isNew:false,nameEs:'Cucharas de madera nativa (x3)',nameEn:'Native wood spoons set (x3)',tagEs:'Madera',tagEn:'Wood',descEs:'Juego de cucharas en laurel y lingue valdiviano. Talladas a mano. Aptas para uso culinario.',descEn:'Set of spoons in Valdivian laurel and lingue wood. Hand-carved. Food safe.',price:18000,priceStr:'$18.000',maker:'Madera Nativa VDV'},
+  {id:112,emoji:'📔',cat:'impreso',imgC:'pi-impreso',isNew:false,nameEs:'Cuaderno de campo — Los Ríos',nameEn:'Field notebook — Los Ríos',tagEs:'Ilustración',tagEn:'Illustration',descEs:'Cuaderno de papel artesanal con ilustraciones de flora y fauna nativa. 80 páginas.',descEn:'Artisan paper notebook with illustrations of native flora and fauna. 80 pages.',price:16000,priceStr:'$16.000',maker:'Paula Ilustra'},
+];
+
+const OPERATORS = [
+  {emoji:'🛶',name:'Kayak Valdivia',typeEs:'Deportes acuáticos',typeEn:'Water sports'},
+  {emoji:'⛵',name:'Navegación Corral',typeEs:'Turismo fluvial',typeEn:'River tourism'},
+  {emoji:'🌿',name:'Guía de Los Ríos',typeEs:'Ecoturismo',typeEn:'Ecotourism'},
+  {emoji:'🦜',name:'BioSur',typeEs:'Avistamiento fauna',typeEn:'Wildlife watching'},
+  {emoji:'🍺',name:'Sabores del Sur',typeEs:'Gastronomía',typeEn:'Gastronomy'},
+  {emoji:'🏡',name:'Turismo Punucapa',typeEs:'Turismo comunitario',typeEn:'Community tourism'},
+  {emoji:'🏄',name:'Mar de Niebla',typeEs:'Deporte y playa',typeEn:'Sport & beach'},
+  {emoji:'🏔️',name:'Aventura Sur',typeEs:'Trekking y montaña',typeEn:'Trekking & mountain'},
+];
+
+const MAKERS = [
+  {emoji:'🧣',name:'Telar Panguipulli',typeEs:'Textiles mapuche',typeEn:'Mapuche textiles'},
+  {emoji:'💍',name:'Platería del Sur',typeEs:'Joyería en plata',typeEn:'Silver jewelry'},
+  {emoji:'🏺',name:'Greda Sur',typeEs:'Cerámica artesanal',typeEn:'Artisan ceramics'},
+  {emoji:'🪵',name:'Madera Nativa VDV',typeEs:'Objetos en madera',typeEn:'Wood objects'},
+  {emoji:'🍶',name:'Destilados del Bosque',typeEs:'Licores artesanales',typeEn:'Artisan spirits'},
+  {emoji:'🧴',name:'Naturales Cruces',typeEs:'Cosmética natural',typeEn:'Natural cosmetics'},
+  {emoji:'🖼️',name:'Paula Ilustra',typeEs:'Ilustración & papel',typeEn:'Illustration & paper'},
+  {emoji:'🐑',name:'Lanas Río Bueno',typeEs:'Hilados naturales',typeEn:'Natural yarns'},
+];
+
+/* ─── TRANSLATIONS ────────────────────────── */
+const T = {
+  es:{
+    topbar:'Valdivia, Región de Los Ríos · Chile',
+    mode_tour:'Experiencias & Tours',mode_shop:'Tienda del Sur',
+    cart_label:'Carrito',nav_cta:'Reservar ahora',
+    hero_badge_tour:'Turismo local · Valdivia · Chile',
+    hero_h1_tour:'Descubre el sur de Chile <em>con quienes lo conocen</em> de verdad',
+    hero_sub_tour:'Conectamos viajeros con los mejores operadores locales. Experiencias únicas, packs a medida, impacto real en la comunidad.',
+    hero_btn_tour:'Explorar →',
+    cat_nature:'Naturaleza y ecoturismo',cat_culture:'Cultura e historia',cat_food:'Gastronomía local',cat_adventure:'Aventura y deporte',cat_community:'Comunidades mapuche',
+    stat_ops:'Operadores locales',stat_exp:'Experiencias únicas',stat_impact:'Impacto local',
+    exp_label:'Lo que puedes vivir',exp_title:'Experiencias individuales',exp_sub:'Elige una actividad o combínalas en un pack a tu medida',
+    see_all_tour:'Ver todas →',
+    f_all:'Todas',f_nature:'Naturaleza',f_culture:'Cultura',f_food:'Gastronomía',f_adventure:'Aventura',
+    packs_label:'Para quienes quieren más',packs_title:'Packs curados',packs_sub:'Combinaciones diseñadas para vivir Valdivia en profundidad',
+    how_label:'Simple y transparente',how_title:'¿Cómo funciona?',how_sub:'Reservar es fácil. Nosotros coordinamos todo con los operadores locales.',
+    step1_h:'Elige tu experiencia',step1_p:'Explora el catálogo o déjanos recomendarte el pack ideal según tu tiempo disponible.',
+    step2_h:'Reserva en línea',step2_p:'Confirma fecha e ingresa tus datos. Recibes confirmación inmediata por correo.',
+    step3_h:'Nosotros coordinamos',step3_p:'Gestionamos la logística con cada operador. Tú solo tienes que llegar y disfrutar.',
+    step4_h:'Vive la experiencia',step4_p:'Guías locales certificados y operadores comprometidos con el territorio valdiviano.',
+    ops_label:'Quiénes hacen posible esto',ops_title:'Operadores verificados',ops_sub:'Solo trabajamos con actores locales comprometidos con el turismo responsable',
+    cross_h:'¿Quieres llevarte el sur a casa?',cross_p:'Después de vivir Valdivia, descubre la Tienda del Sur — productos artesanales de emprendedores locales.',
+    cross_tour_t:'Sigues explorando',cross_tour_s:'40+ experiencias únicas en la Región de Los Ríos con guías locales certificados.',
+    cross_shop_t:'Tienda del Sur',cross_shop_s:'Textiles mapuche, joyería en plata, cerámica, madera nativa — directo del artesano.',
+    join_h:'¿Eres operador turístico en Valdivia?',join_p:'Únete a nuestra red y llega a viajeros nacionales e internacionales. Sin costos fijos.',
+    join_btn1:'Quiero unirme como operador',join_btn2:'Conocer más',
+    hero_badge_shop:'Emprendedores locales · Sur de Chile',
+    hero_h1_shop:'Artesanía del sur, <em>directo del creador</em> a tu puerta',
+    hero_sub_shop:'Textiles mapuche, joyería en plata, cerámica, madera nativa y más — cada producto tiene una historia y un origen real.',
+    hero_btn_shop:'Buscar →',search_ph:'Buscar productos...',
+    stat_makers:'Emprendedores',stat_prods:'Productos únicos',stat_local:'Origen local',
+    prod_label:'Del sur a tu puerta',prod_title:'Productos artesanales',prod_sub:'Cada compra apoya directamente a un emprendedor de la Región de Los Ríos',
+    see_all_shop:'Ver todos →',
+    pf_all:'Todos',pf_textil:'Textiles',pf_joyeria:'Joyería',pf_cer:'Cerámica',pf_wood:'Madera',pf_licor:'Licores',pf_cos:'Cosmética',pf_print:'Ilustración',
+    hows_label:'Fácil y seguro',hows_title:'¿Cómo comprar?',hows_sub:'Tu pedido llega directamente desde el taller del artesano hasta tu puerta.',
+    shops1_h:'Elige tus productos',shops1_p:'Filtra por categoría, lee la historia de cada creador y agrega al carrito lo que te inspire.',
+    shops2_h:'Pago seguro',shops2_p:'Paga con tarjeta de crédito, débito o transferencia. Tus datos están protegidos.',
+    shops3_h:'Preparamos tu pedido',shops3_p:'El artesano prepara tu pedido con cuidado. Te avisamos cuando está listo para despacho.',
+    shops4_h:'Llega a tu puerta',shops4_p:'Despacho a todo Chile. Para envíos internacionales contáctanos directamente.',
+    makers_label:'La gente detrás de cada producto',makers_title:'Emprendedores locales',makers_sub:'Cada emprendedor tiene una historia. Al comprar en la Tienda del Sur, la apoyas directamente.',
+    makers_join:'¿Eres emprendedor? Únete a la tienda →',
+    cross2_h:'¿Quieres vivir de dónde vienen estos productos?',cross2_p:'Reserva una experiencia en Valdivia y conoce en persona a los artesanos, comunidades y paisajes.',
+    cross2_shop_t:'Seguir comprando',cross2_shop_s:'120+ productos artesanales de emprendedores locales.',
+    cross2_tour_t:'Experiencias & Tours',cross2_tour_s:'Kayak, trekking, gastronomía, cultura mapuche — vive el sur con guías locales.',
+    joins_h:'¿Eres emprendedor local en la Región de Los Ríos?',joins_p:'Vende a turistas nacionales e internacionales. Sin costo fijo — solo comisión por venta efectiva.',
+    joins_btn1:'Quiero vender en la tienda',joins_btn2:'Conocer las condiciones',
+    footer_tl:'Turismo consciente & Tienda del Sur · Valdivia, Chile',
+    footer_exp:'Experiencias & Tours',footer_shop:'Tienda del Sur',footer_join_tour:'Únete como operador',footer_join_shop:'Únete como emprendedor',
+    footer_contact:'Contacto',footer_rights:'Todos los derechos reservados.',footer_made:'Hecho con propósito en Valdivia.',
+    cart_title:'Tu carrito',cart_total:'Total',cart_checkout:'Proceder al pago',
+    per_p:'/persona',add_cart:'+ Carrito',reserve:'Reservar',by:'por',
+  },
+  en:{
+    topbar:'Valdivia, Los Ríos Region · Chile',
+    mode_tour:'Experiences & Tours',mode_shop:'Southern Store',
+    cart_label:'Cart',nav_cta:'Book now',
+    hero_badge_tour:'Local tourism · Valdivia · Chile',
+    hero_h1_tour:'Discover Southern Chile <em>with those who truly know it</em>',
+    hero_sub_tour:'We connect travelers with Valdivia\'s best local operators. Unique experiences, custom packages, real community impact.',
+    hero_btn_tour:'Explore →',
+    cat_nature:'Nature & ecotourism',cat_culture:'Culture & history',cat_food:'Local gastronomy',cat_adventure:'Adventure & sport',cat_community:'Mapuche communities',
+    stat_ops:'Local operators',stat_exp:'Unique experiences',stat_impact:'Local impact',
+    exp_label:'What you can experience',exp_title:'Individual experiences',exp_sub:'Choose one activity or combine them into a custom pack',
+    see_all_tour:'View all →',
+    f_all:'All',f_nature:'Nature',f_culture:'Culture',f_food:'Gastronomy',f_adventure:'Adventure',
+    packs_label:'For those who want more',packs_title:'Curated packs',packs_sub:'Designed to experience Valdivia in depth',
+    how_label:'Simple and transparent',how_title:'How does it work?',how_sub:'Booking is easy. We handle all coordination with the local operators.',
+    step1_h:'Choose your experience',step1_p:'Browse the catalog or let us recommend the ideal pack for your time in Valdivia.',
+    step2_h:'Book online',step2_p:'Confirm date and enter your details. You receive immediate email confirmation.',
+    step3_h:'We coordinate everything',step3_p:'We manage logistics with each operator. You just show up and enjoy.',
+    step4_h:'Live the experience',step4_p:'Certified local guides and operators committed to the Valdivian territory.',
+    ops_label:'Who makes this possible',ops_title:'Verified operators',ops_sub:'We only work with local actors committed to responsible tourism',
+    cross_h:'Want to take the south home with you?',cross_p:'After experiencing Valdivia, discover the Southern Store — artisan products from local entrepreneurs.',
+    cross_tour_t:'Keep exploring',cross_tour_s:'40+ unique experiences in Los Ríos Region with certified local guides.',
+    cross_shop_t:'Southern Store',cross_shop_s:'Mapuche textiles, silver jewelry, ceramics, native wood — direct from the artisan.',
+    join_h:'Are you a tourism operator in Valdivia?',join_p:'Join our network and reach national and international travelers. No fixed costs.',
+    join_btn1:'I want to join as an operator',join_btn2:'Learn more',
+    hero_badge_shop:'Local entrepreneurs · Southern Chile',
+    hero_h1_shop:'Southern craftsmanship, <em>direct from the maker</em> to your door',
+    hero_sub_shop:'Mapuche textiles, silver jewelry, ceramics, native wood and more — every product has a story and a real origin.',
+    hero_btn_shop:'Search →',search_ph:'Search products...',
+    stat_makers:'Entrepreneurs',stat_prods:'Unique products',stat_local:'Local origin',
+    prod_label:'From the south to your door',prod_title:'Artisan products',prod_sub:'Every purchase directly supports an entrepreneur from the Los Ríos Region',
+    see_all_shop:'View all →',
+    pf_all:'All',pf_textil:'Textiles',pf_joyeria:'Jewelry',pf_cer:'Ceramics',pf_wood:'Wood',pf_licor:'Spirits',pf_cos:'Cosmetics',pf_print:'Illustration',
+    hows_label:'Easy and secure',hows_title:'How to buy?',hows_sub:'Your order arrives directly from the artisan\'s workshop to your door.',
+    shops1_h:'Choose your products',shops1_p:'Filter by category, read each maker\'s story and add what inspires you to your cart.',
+    shops2_h:'Secure payment',shops2_p:'Pay by credit card, debit card or transfer. Your data is protected.',
+    shops3_h:'We prepare your order',shops3_p:'The artisan carefully prepares your order. We notify you when it\'s ready for shipping.',
+    shops4_h:'Arrives at your door',shops4_p:'Shipping across Chile. For international shipments contact us directly.',
+    makers_label:'The people behind each product',makers_title:'Local entrepreneurs',makers_sub:'Every entrepreneur has a story. When you buy from the Southern Store, you support them directly.',
+    makers_join:'Are you an entrepreneur? Join the store →',
+    cross2_h:'Want to experience where these products come from?',cross2_p:'Book a Valdivia experience and meet in person the artisans, communities and landscapes.',
+    cross2_shop_t:'Keep shopping',cross2_shop_s:'120+ artisan products from local entrepreneurs.',
+    cross2_tour_t:'Experiences & Tours',cross2_tour_s:'Kayaking, trekking, gastronomy, Mapuche culture — experience the south with local guides.',
+    joins_h:'Are you a local entrepreneur in Los Ríos Region?',joins_p:'Sell to national and international tourists. No fixed cost — only commission per actual sale.',
+    joins_btn1:'I want to sell in the store',joins_btn2:'See the conditions',
+    footer_tl:'Conscious tourism & Southern Store · Valdivia, Chile',
+    footer_exp:'Experiences & Tours',footer_shop:'Southern Store',footer_join_tour:'Join as operator',footer_join_shop:'Join as entrepreneur',
+    footer_contact:'Contact',footer_rights:'All rights reserved.',footer_made:'Made with purpose in Valdivia.',
+    cart_title:'Your cart',cart_total:'Total',cart_checkout:'Proceed to checkout',
+    per_p:'/person',add_cart:'+ Add',reserve:'Book',by:'by',
+  }
+};
+
+/* ─── STATE ───────────────────────────────── */
+let lang='es', mode='tour', expFilter='all', prodFilter='all', cart=[], liked=new Set();
+
+/* ─── MODE SWITCH ─────────────────────────── */
+function setMode(m){
+  mode=m;
+  document.getElementById('world-tour').style.display = m==='tour'?'':'none';
+  document.getElementById('world-shop').style.display = m==='shop'?'':'none';
+  document.getElementById('btn-tour').className='mode-btn tour'+(m==='tour'?' active':'');
+  document.getElementById('btn-shop').className='mode-btn shop'+(m==='shop'?' active':'');
+  const cta=document.getElementById('nav-cta');
+  cta.className='nav-cta '+(m==='tour'?'tour':'shop');
+  cta.setAttribute('data-i', m==='tour'?'nav_cta':'nav_cta_shop');
+  cta.innerHTML = m==='tour'?T[lang].nav_cta:(lang==='es'?'Ir a la tienda':'Go to store');
+  cta.href = m==='tour'?'#sec-tour':'#sec-shop';
+  window.scrollTo({top:0,behavior:'smooth'});
+  initScrollAnims();
+}
+
+/* ─── LANGUAGE ────────────────────────────── */
+function setLang(l){
+  lang=l;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent===l.toUpperCase()));
+  document.querySelectorAll('[data-i]').forEach(el=>{
+    const k=el.getAttribute('data-i');
+    if(T[l][k]!==undefined) el.innerHTML=T[l][k];
+  });
+  document.querySelectorAll('[data-i-ph]').forEach(el=>{
+    const k=el.getAttribute('data-i-ph');
+    if(T[l][k]!==undefined) el.placeholder=T[l][k];
+  });
+  renderAll();
+}
+
+/* ─── RENDER ──────────────────────────────── */
+function renderAll(){
+  renderExps(); renderPacks(); renderOps(); renderProds(); renderMakers(); renderCart();
+}
+
+function renderExps(){
+  const t=T[lang];
+  const list = expFilter==='all'?EXPS:EXPS.filter(e=>e.cat===expFilter);
+  document.getElementById('exp-grid').innerHTML=list.map(e=>`
+    <div class="exp-card" onclick="openModal('exp',${e.id})">
+      <div class="exp-img ${e.imgC}"><span>${e.emoji}</span><div class="exp-dur">${e.dur}</div></div>
+      <div class="exp-body">
+        <span class="exp-tag">${lang==='es'?e.tagEs:e.tagEn}</span>
+        <div class="exp-name">${lang==='es'?e.nameEs:e.nameEn}</div>
+        <div class="exp-desc">${lang==='es'?e.descEs:e.descEn}</div>
+        <div class="exp-foot">
+          <div><div class="exp-price">${e.price}<span>${t.per_p}</span></div><div class="exp-op">${t.by} ${e.op}</div></div>
+          <button class="exp-res">${t.reserve}</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderPacks(){
+  const t=T[lang];
+  document.getElementById('packs-grid').innerHTML=PACKS.map(p=>`
+    <div class="pack-card${p.featured?' featured':''}">
+      <span class="pbadge ${p.badge}">${lang==='es'?p.bdEs:p.bdEn}</span>
+      <div class="pack-name">${lang==='es'?p.nameEs:p.nameEn}</div>
+      <div class="pack-tl">${lang==='es'?p.tlEs:p.tlEn}</div>
+      <ul class="pack-ul">${(lang==='es'?p.itemsEs:p.itemsEn).map(i=>`<li>${i}</li>`).join('')}</ul>
+      <div class="pack-price">${p.price}<span>${t.per_p}</span></div>
+      <button class="pack-btn" onclick="openModal('pack','${lang==='es'?p.nameEs:p.nameEn}')">${lang==='es'?'Reservar este pack':'Book this pack'}</button>
+    </div>`).join('');
+}
+
+function renderOps(){
+  document.getElementById('op-grid').innerHTML=OPERATORS.map(o=>`
+    <div class="op-card">
+      <div class="op-av">${o.emoji}</div>
+      <div><div class="op-name">${o.name}</div><div class="op-type"><span class="op-dot"></span>${lang==='es'?o.typeEs:o.typeEn}</div></div>
+    </div>`).join('');
+}
+
+function renderProds(){
+  const q=(document.getElementById('shop-search')||{value:''}).value.toLowerCase();
+  let list=prodFilter==='all'?PRODUCTS:PRODUCTS.filter(p=>p.cat===prodFilter);
+  if(q) list=list.filter(p=>(lang==='es'?p.nameEs:p.nameEn).toLowerCase().includes(q)||(lang==='es'?p.descEs:p.descEn).toLowerCase().includes(q));
+  document.getElementById('prod-grid').innerHTML=list.map(p=>`
+    <div class="prod-card" onclick="openModal('prod',${p.id})">
+      <div class="prod-img ${p.imgC}">
+        <span>${p.emoji}</span>
+        ${p.isNew?`<span class="prod-badge-new">${lang==='es'?'Nuevo':'New'}</span>`:''}
+        <button class="prod-heart${liked.has(p.id)?' liked':''}" onclick="event.stopPropagation();toggleLike(${p.id})" aria-label="Me gusta">♥</button>
+      </div>
+      <div class="prod-body">
+        <div class="prod-maker"><span class="maker-dot"></span>${p.maker}</div>
+        <span class="prod-tag">${lang==='es'?p.tagEs:p.tagEn}</span>
+        <div class="prod-name">${lang==='es'?p.nameEs:p.nameEn}</div>
+        <div class="prod-desc">${lang==='es'?p.descEs:p.descEn}</div>
+        <div class="prod-foot">
+          <div class="prod-price">${p.priceStr}</div>
+          <button class="add-cart${cart.find(c=>c.id===p.id)?' added':''}" onclick="event.stopPropagation();addToCart(${p.id})">
+            ${cart.find(c=>c.id===p.id)?(lang==='es'?'✓ En carrito':'✓ In cart'):T[lang].add_cart}
+          </button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function renderMakers(){
+  document.getElementById('makers-grid').innerHTML=MAKERS.map(m=>`
+    <div class="maker-card">
+      <div class="maker-av">${m.emoji}</div>
+      <div><div class="maker-name">${m.name}</div><div class="maker-type">${lang==='es'?m.typeEs:m.typeEn}</div></div>
+    </div>`).join('');
+}
+
+/* ─── FILTERS ─────────────────────────────── */
+function filterExp(cat,btn){
+  expFilter=cat;
+  document.querySelectorAll('#exp-filters .fb').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderExps();
+}
+
+function filterProds(cat,btn){
+  prodFilter=cat;
+  document.querySelectorAll('#prod-filters .fb').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProds();
+}
+
+function filterProducts(){ renderProds(); }
+
+/* ─── CART ────────────────────────────────── */
+function addToCart(id){
+  const p=PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  const ex=cart.find(c=>c.id===id);
+  if(ex) ex.qty++;
+  else cart.push({...p,qty:1});
+  updateCartCount(); renderProds(); renderCart();
+}
+
+function updateCartCount(){
+  const total=cart.reduce((s,c)=>s+c.qty,0);
+  const el=document.getElementById('cart-count');
+  el.textContent=total;
+  el.classList.toggle('show',total>0);
+}
+
+function toggleCart(){
+  document.getElementById('cart-overlay').classList.toggle('open');
+  document.getElementById('cart-panel').classList.toggle('open');
+  document.body.style.overflow=document.getElementById('cart-panel').classList.contains('open')?'hidden':'';
+}
+
+function changeQty(id,delta){
+  const i=cart.findIndex(c=>c.id===id);
+  if(i<0) return;
+  cart[i].qty+=delta;
+  if(cart[i].qty<=0) cart.splice(i,1);
+  updateCartCount(); renderCart(); renderProds();
+}
+
+function renderCart(){
+  const t=T[lang];
+  const box=document.getElementById('cart-items');
+  const foot=document.getElementById('cart-footer');
+  if(!cart.length){
+    box.innerHTML=`<div class="cart-empty"><div class="ce-icon">🛍️</div><p>${lang==='es'?'Tu carrito está vacío':'Your cart is empty'}</p></div>`;
+    foot.style.display='none';
+    return;
+  }
+  box.innerHTML=cart.map(c=>`
+    <div class="cart-item">
+      <div class="ci-img">${c.emoji}</div>
+      <div class="ci-info">
+        <div class="ci-name">${lang==='es'?c.nameEs:c.nameEn}</div>
+        <div class="ci-maker">${c.maker}</div>
+        <div class="ci-bottom">
+          <div class="ci-price">${c.priceStr}</div>
+          <div class="ci-qty">
+            <button onclick="changeQty(${c.id},-1)">−</button>
+            <span>${c.qty}</span>
+            <button onclick="changeQty(${c.id},1)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+  const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  document.getElementById('cart-total-val').textContent='$'+total.toLocaleString('es-CL');
+  foot.style.display='block';
+}
+
+function toggleLike(id){
+  liked.has(id)?liked.delete(id):liked.add(id);
+  renderProds();
+}
+
+/* ─── MODAL ───────────────────────────────── */
+function openModal(type,id){
+  const t=T[lang];
+  const mc=document.getElementById('modal-content');
+  if(type==='exp'){
+    const e=EXPS.find(x=>x.id===id); if(!e) return;
+    mc.innerHTML=`
+      <span class="modal-tag tour">${lang==='es'?e.tagEs:e.tagEn}</span>
+      <h2>${lang==='es'?e.nameEs:e.nameEn}</h2>
+      <p>${lang==='es'?e.descEs:e.descEn}</p>
+      <div class="modal-meta">
+        <div class="mmi"><strong>${e.dur}</strong><span>${lang==='es'?'Duración':'Duration'}</span></div>
+        <div class="mmi"><strong>${e.op}</strong><span>${lang==='es'?'Operador':'Operator'}</span></div>
+      </div>
+      <div class="modal-price">${e.price}<small>${t.per_p}</small></div>
+      <div class="mform">
+        <input type="text" placeholder="${lang==='es'?'Tu nombre completo':'Your full name'}"/>
+        <input type="email" placeholder="${lang==='es'?'Correo electrónico':'Email address'}"/>
+        <input type="date"/>
+        <select><option>${lang==='es'?'1 persona':'1 person'}</option><option>${lang==='es'?'2 personas':'2 people'}</option><option>${lang==='es'?'3–4 personas':'3–4 people'}</option><option>${lang==='es'?'5+ personas':'5+ people'}</option></select>
+        <button class="msubmit tour" onclick="submitOk()">${lang==='es'?'Confirmar reserva':'Confirm booking'}</button>
+      </div>`;
+  } else if(type==='prod'){
+    const p=PRODUCTS.find(x=>x.id===id); if(!p) return;
+    const inCart=cart.find(c=>c.id===id);
+    mc.innerHTML=`
+      <span class="modal-tag shop">${lang==='es'?p.tagEs:p.tagEn}</span>
+      <h2>${lang==='es'?p.nameEs:p.nameEn}</h2>
+      <p>${lang==='es'?p.descEs:p.descEn}</p>
+      <div class="modal-meta">
+        <div class="mmi"><strong>${p.maker}</strong><span>${lang==='es'?'Emprendedor':'Maker'}</span></div>
+        <div class="mmi"><strong>${lang==='es'?'Chile':'Chile'}</strong><span>${lang==='es'?'Origen':'Origin'}</span></div>
+      </div>
+      <div class="modal-price">${p.priceStr}</div>
+      <button class="msubmit shop" onclick="addToCart(${p.id});closeModal()">${inCart?(lang==='es'?'✓ Ya está en tu carrito':'✓ Already in cart'):t.add_cart}</button>`;
+  } else if(type==='pack'){
+    mc.innerHTML=`
+      <span class="modal-tag tour">${lang==='es'?'Pack curado':'Curated pack'}</span>
+      <h2>${id}</h2>
+      <p>${lang==='es'?'Completa tus datos y te contactaremos para confirmar los detalles.':'Fill in your details and we\'ll contact you to confirm the details.'}</p>
+      <div class="mform">
+        <input type="text" placeholder="${lang==='es'?'Nombre completo':'Full name'}"/>
+        <input type="email" placeholder="${lang==='es'?'Correo electrónico':'Email address'}"/>
+        <input type="text" placeholder="${lang==='es'?'WhatsApp / teléfono':'WhatsApp / phone'}"/>
+        <input type="date"/>
+        <button class="msubmit tour" onclick="submitOk()">${lang==='es'?'Solicitar pack':'Request pack'}</button>
+      </div>`;
+  } else if(type==='join-tour'){
+    mc.innerHTML=`
+      <span class="modal-tag tour">${lang==='es'?'Para operadores':'For operators'}</span>
+      <h2>${lang==='es'?'Únete como operador':'Join as operator'}</h2>
+      <p>${lang==='es'?'Cuéntanos sobre tu negocio. Te contactamos en 48 horas.':'Tell us about your business. We\'ll contact you within 48 hours.'}</p>
+      <div class="mform">
+        <input type="text" placeholder="${lang==='es'?'Nombre del negocio':'Business name'}"/>
+        <input type="text" placeholder="${lang==='es'?'Tu nombre':'Your name'}"/>
+        <input type="email" placeholder="${lang==='es'?'Correo electrónico':'Email address'}"/>
+        <input type="text" placeholder="${lang==='es'?'WhatsApp / teléfono':'WhatsApp / phone'}"/>
+        <select><option>${lang==='es'?'Tipo de servicio...':'Type of service...'}</option><option>${lang==='es'?'Ecoturismo / Naturaleza':'Ecotourism / Nature'}</option><option>${lang==='es'?'Cultura e historia':'Culture & history'}</option><option>${lang==='es'?'Gastronomía':'Gastronomy'}</option><option>${lang==='es'?'Aventura y deporte':'Adventure & sport'}</option><option>${lang==='es'?'Turismo comunitario':'Community tourism'}</option><option>${lang==='es'?'Transporte':'Transport'}</option></select>
+        <button class="msubmit tour" onclick="submitOk()">${lang==='es'?'Enviar solicitud':'Send request'}</button>
+      </div>`;
+  } else if(type==='join-shop'){
+    mc.innerHTML=`
+      <span class="modal-tag shop">${lang==='es'?'Para emprendedores':'For entrepreneurs'}</span>
+      <h2>${lang==='es'?'Vende en la Tienda del Sur':'Sell in the Southern Store'}</h2>
+      <p>${lang==='es'?'Cuéntanos sobre tus productos. Sin costo fijo — solo una comisión por venta.':'Tell us about your products. No fixed cost — only a commission per sale.'}</p>
+      <div class="mform">
+        <input type="text" placeholder="${lang==='es'?'Nombre de tu emprendimiento':'Your business name'}"/>
+        <input type="text" placeholder="${lang==='es'?'Tu nombre':'Your name'}"/>
+        <input type="email" placeholder="${lang==='es'?'Correo electrónico':'Email address'}"/>
+        <input type="text" placeholder="${lang==='es'?'WhatsApp / teléfono':'WhatsApp / phone'}"/>
+        <select><option>${lang==='es'?'Categoría de producto...':'Product category...'}</option><option>${lang==='es'?'Textiles y tejidos':'Textiles & weaving'}</option><option>${lang==='es'?'Joyería y accesorios':'Jewelry & accessories'}</option><option>${lang==='es'?'Cerámica y greda':'Ceramics & clay'}</option><option>${lang==='es'?'Madera y artesanía':'Wood & crafts'}</option><option>${lang==='es'?'Licores y destilados':'Spirits & liqueurs'}</option><option>${lang==='es'?'Cosmética natural':'Natural cosmetics'}</option><option>${lang==='es'?'Ilustración y papel':'Illustration & paper'}</option></select>
+        <button class="msubmit shop" onclick="submitOk()">${lang==='es'?'Enviar solicitud':'Send request'}</button>
+      </div>`;
+  } else if(type==='checkout'){
+    const total=cart.reduce((s,c)=>s+c.price*c.qty,0);
+    mc.innerHTML=`
+      <span class="modal-tag shop">${lang==='es'?'Pago seguro':'Secure checkout'}</span>
+      <h2>${lang==='es'?'Finalizar compra':'Checkout'}</h2>
+      <div class="modal-price">$${total.toLocaleString('es-CL')}</div>
+      <div class="mform">
+        <input type="text" placeholder="${lang==='es'?'Nombre completo':'Full name'}"/>
+        <input type="email" placeholder="${lang==='es'?'Correo electrónico':'Email address'}"/>
+        <input type="text" placeholder="${lang==='es'?'Dirección de despacho':'Shipping address'}"/>
+        <input type="text" placeholder="${lang==='es'?'Ciudad / Región':'City / Region'}"/>
+        <button class="msubmit shop" onclick="cart=[];updateCartCount();renderCart();submitOk()">${lang==='es'?'Confirmar pedido':'Confirm order'}</button>
+      </div>`;
+  }
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function submitOk(){
+  document.getElementById('modal-content').innerHTML=`
+    <div style="text-align:center;padding:24px 0">
+      <div style="font-size:52px;margin-bottom:14px">✅</div>
+      <h2 style="font-family:var(--serif);font-size:22px;color:var(--ink);margin-bottom:8px">${lang==='es'?'¡Solicitud enviada!':'Request sent!'}</h2>
+      <p style="color:var(--inkl);font-size:14px;line-height:1.6">${lang==='es'?'Te contactaremos en las próximas 24–48 horas para confirmar todos los detalles.':'We\'ll contact you within the next 24–48 hours to confirm all the details.'}</p>
+      <button class="msubmit tour" style="margin-top:22px;max-width:200px;margin-left:auto;margin-right:auto" onclick="closeModal()">${lang==='es'?'Cerrar':'Close'}</button>
+    </div>`;
+}
+
+/* ─── SCROLL ANIMATIONS ───────────────────── */
+function initScrollAnims(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}});
+  },{threshold:0.08});
+  document.querySelectorAll('.fu').forEach(el=>{el.classList.remove('vis');obs.observe(el)});
+}
+
+/* ─── INIT ────────────────────────────────── */
+document.addEventListener('DOMContentLoaded',()=>{
+  renderAll();
+  initScrollAnims();
+});
+</script>
+</body>
+</html>
